@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Optional `--json` output for all five CLI report commands.
+
 ## [0.1.1] - 2026-06-05
 
 ### Fixed

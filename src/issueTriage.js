@@ -92,9 +92,13 @@ function explainIssueLabel(label) {
   return explanations[label] || explanations["needs-triage"];
 }
 
-async function triageIssue(filePath) {
+async function triageIssue(filePath, { json = false } = {}) {
   const text = readTextFile(filePath);
   const label = suggestIssueLabel(text);
+  if (json) {
+    console.log(JSON.stringify({ label, reason: explainIssueLabel(label) }));
+    return;
+  }
 
   printSection("RASTGEN Issue Triage");
   console.log(`Suggested label: ${label}`);

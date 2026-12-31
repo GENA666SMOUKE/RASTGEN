@@ -86,7 +86,7 @@ function groupChanges(lines) {
   return groups;
 }
 
-async function generateChangelog(filePath) {
+async function generateChangelog(filePath, { json = false } = {}) {
   const text = readTextFile(filePath);
 
   const lines = text
@@ -95,6 +95,10 @@ async function generateChangelog(filePath) {
     .filter(Boolean);
 
   const groups = groupChanges(lines);
+  if (json) {
+    console.log(JSON.stringify({ groups }));
+    return;
+  }
 
   printSection("RASTGEN Changelog Draft");
 

@@ -40,9 +40,13 @@ function buildPrRecommendation(summary) {
   return recommendations;
 }
 
-async function generatePrSummary(filePath) {
+async function generatePrSummary(filePath, { json = false } = {}) {
   const text = readTextFile(filePath);
   const { files, summary } = summarizeFiles(text);
+  if (json) {
+    console.log(JSON.stringify({ files, summary, recommendations: buildPrRecommendation(summary) }));
+    return;
+  }
 
   printSection("RASTGEN Pull Request Summary");
 
