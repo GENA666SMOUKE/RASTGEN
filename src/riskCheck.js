@@ -121,9 +121,13 @@ function analyzeRisk(text) {
   };
 }
 
-async function runRiskCheck(filePath) {
+async function runRiskCheck(filePath, { json = false } = {}) {
   const text = readTextFile(filePath);
   const result = analyzeRisk(text);
+  if (json) {
+    console.log(JSON.stringify(result));
+    return;
+  }
 
   printSection("RASTGEN Risk Check");
 

@@ -16,7 +16,7 @@ RASTGEN is intentionally dependency-light. The first public version uses determi
 
 RASTGEN is an early-stage open-source project. The current version provides rule-based maintainer automation for repository audits, issue triage, pull request summaries, changelog drafts, and risk checks.
 
-The roadmap focuses on JSON and Markdown reports, GitHub API integration, automatic pull request comments, and optional AI-assisted maintainer workflows.
+The roadmap focuses on Markdown reports, GitHub API integration, automatic pull request comments, and optional AI-assisted maintainer workflows.
 
 ## Core features
 
@@ -50,6 +50,8 @@ node src/index.js risk-check examples/sample-pr-files.txt
 ```
 
 ## CLI commands
+
+Add `--json` to any of the five commands to emit a single object for scripts, e.g. `node src/index.js audit --json`. See [JSON output](docs/commands.md#json-output) for the fields returned by each command.
 
 ### Repository audit
 
@@ -166,7 +168,7 @@ Repository has a solid open-source maintenance structure.
 
 Planned improvements:
 
-- JSON and Markdown report output
+- Markdown report output
 - GitHub API integration
 - Automatic PR comments
 - Release note drafts based on merged pull requests

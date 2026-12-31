@@ -34,7 +34,7 @@ function getGitHubActionInput(name, env = process.env) {
 function printHelp() {
   console.log(`RASTGEN — open-source maintainer automation toolkit
 
-Usage:
+Usage (add --json for machine-readable output):
   node src/index.js audit
   node src/index.js issue-triage <input-file>
   node src/index.js pr-summary <input-file>
@@ -64,7 +64,10 @@ function resolveInvocation(argv = process.argv, env = process.env) {
 }
 
 async function main(argv = process.argv, env = process.env) {
-  const { mode, inputFile } = resolveInvocation(argv, env);
+  const args = argv.slice(2);
+  const json = args.includes("--json");
+  const positional = args.filter((arg) => arg !== "--json");
+  const { mode, inputFile } = resolveInvocation([...argv.slice(0, 2), ...positional], env);
 
   try {
     if (mode === "help" || mode === "--help" || mode === "-h") {
@@ -73,32 +76,32 @@ async function main(argv = process.argv, env = process.env) {
     }
 
     if (mode === "audit") {
-      await runAudit(process.cwd());
+      await runAudit(process.cwd(), { json });
       return;
     }
 
     if (mode === "changelog") {
-      await generateChangelog(inputFile);
+      await generateChangelog(inputFile, { json });
       return;
     }
 
     if (mode === "pr-summary") {
-      await generatePrSummary(inputFile);
+      await generatePrSummary(inputFile, { json });
       return;
     }
 
     if (mode === "issue-triage") {
-      await triageIssue(inputFile);
+      await triageIssue(inputFile, { json });
       return;
     }
 
     if (mode === "risk-check") {
-      await runRiskCheck(inputFile);
+      await runRiskCheck(inputFile, { json });
       return;
     }
 
     console.error(`Unknown mode: ${mode}`);
-    printHelp();
+    if (!json) printHelp();
     process.exitCode = 1;
   } catch (error) {
     console.error(`RASTGEN failed: ${error.message}`);

@@ -1,5 +1,28 @@
 # Commands
 
+## JSON output
+
+Add `--json` before or after a report command to print one JSON object instead of text:
+
+```bash
+node src/index.js audit --json
+node src/index.js --json issue-triage examples/sample-issue.txt
+node src/index.js pr-summary examples/sample-pr-files.txt --json
+node src/index.js changelog examples/sample-changelog-input.txt --json
+node src/index.js risk-check examples/sample-risk-input.txt --json
+```
+
+| Command | Top-level fields |
+| --- | --- |
+| audit | `score`, `passed`, `total`, `results` |
+| issue-triage | `label`, `reason` |
+| pr-summary | `files`, `summary`, `recommendations` |
+| changelog | `groups` (category to list of changes) |
+| risk-check | `inputKind`, `signals`, `riskLevel`, `recommendation` |
+
+On a missing input file or an unknown command, the CLI exits with status 1 and
+writes the error to stderr, leaving stdout empty in JSON mode.
+
 ## audit
 
 Checks repository maintenance files and prints a maintenance-readiness score.

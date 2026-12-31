@@ -32,10 +32,14 @@ function calculateAudit(root) {
   return { score, passed, total: checks.length, results };
 }
 
-async function runAudit(root) {
-  printSection("RASTGEN Repository Maintenance Audit");
-
+async function runAudit(root, { json = false } = {}) {
   const audit = calculateAudit(root);
+  if (json) {
+    console.log(JSON.stringify(audit));
+    return;
+  }
+
+  printSection("RASTGEN Repository Maintenance Audit");
 
   for (const result of audit.results) {
     console.log(`${result.passed ? "PASS" : "MISS"} ${result.file} — ${result.description}`);
